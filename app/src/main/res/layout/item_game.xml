@@ -10,6 +10,7 @@
     app:strokeColor="@color/steam_surface"
     app:strokeWidth="1dp">
 
+    <!-- 게임 카드 아이템 컨텐츠 -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

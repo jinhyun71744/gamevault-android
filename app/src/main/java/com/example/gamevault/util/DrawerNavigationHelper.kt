@@ -12,8 +12,21 @@ import com.example.gamevault.activities.MainActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationView
 
+/**
+ * Navigation Drawer의 공통 동작을 처리하는 Helper object.
+ * 화면 이동, 드로어 열기/닫기, 앱 종료 확인 다이얼로그를 담당한다.
+ */
 object DrawerNavigationHelper {
 
+    /**
+     * Navigation Drawer 메뉴 선택 이벤트를 설정한다.
+     * 현재 화면과 동일한 메뉴 선택 시 중복 이동을 방지한다.
+     *
+     * @param activity 현재 Activity
+     * @param drawerLayout DrawerLayout 인스턴스
+     * @param navigationView NavigationView 인스턴스
+     * @param currentScreen 현재 표시 중인 화면
+     */
     fun setupDrawer(
         activity: AppCompatActivity,
         drawerLayout: DrawerLayout,
@@ -57,6 +70,11 @@ object DrawerNavigationHelper {
         }
     }
 
+    /**
+     * Navigation Drawer의 열림/닫힘 상태를 토글한다.
+     *
+     * @param drawerLayout DrawerLayout 인스턴스
+     */
     fun toggleDrawer(drawerLayout: DrawerLayout) {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
@@ -65,12 +83,20 @@ object DrawerNavigationHelper {
         }
     }
 
+    /**
+     * 지정된 Activity로 이동한다.
+     * CLEAR_TOP과 SINGLE_TOP 플래그로 중복 스택 생성을 방지한다.
+     */
     private fun navigateTo(activity: Activity, target: Class<*>) {
         val intent = Intent(activity, target)
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         activity.startActivity(intent)
     }
 
+    /**
+     * 앱 종료 확인 AlertDialog를 표시한다.
+     * YES 선택 시 앱 전체를 종료한다.
+     */
     private fun showExitDialog(activity: Activity) {
         val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.exit_dialog_title)
@@ -91,6 +117,9 @@ object DrawerNavigationHelper {
             .setTextColor(activity.getColor(R.color.steam_secondary))
     }
 
+    /**
+     * Navigation Drawer에서 관리하는 화면 종류를 나타내는 enum.
+     */
     enum class DrawerScreen {
         HOME,
         GAMES,

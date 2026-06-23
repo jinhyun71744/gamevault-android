@@ -7,6 +7,7 @@
     android:background="@color/steam_primary_dark"
     tools:context=".activities.GameDetailActivity">
 
+    <!-- 상단 툴바 -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
@@ -18,6 +19,7 @@
         app:navigationIcon="@drawable/ic_back"
         app:titleTextColor="@color/steam_text_primary" />
 
+    <!-- 메인 컨텐츠 영역 (게임 상세 정보) -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"

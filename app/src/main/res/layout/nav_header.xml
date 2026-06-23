@@ -8,6 +8,7 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <!-- Navigation Drawer 헤더 영역 -->
     <ImageView
         android:layout_width="64dp"
         android:layout_height="64dp"

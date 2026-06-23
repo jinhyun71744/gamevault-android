@@ -7,11 +7,13 @@
     android:layout_height="match_parent"
     tools:context=".activities.AboutActivity">
 
+    <!-- 메인 컨텐츠 영역 -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/steam_primary_dark">
 
+        <!-- 상단 툴바 -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="0dp"
@@ -113,6 +115,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Navigation Drawer 영역 -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navigationView"
         android:layout_width="wrap_content"

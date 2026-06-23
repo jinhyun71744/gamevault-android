@@ -2,8 +2,13 @@ package com.example.gamevault.model
 
 import com.example.gamevault.R
 
+/**
+ * 앱에서 사용하는 더미 게임 데이터를 제공하는 object.
+ * 게임 목록 조회 및 제목 기반 검색 기능을 포함한다.
+ */
 object GameData {
 
+    /** 화면에 표시할 6개 게임의 더미 데이터 목록 */
     val gameList: List<Game> = listOf(
         Game(
             imageResId = R.drawable.hollow_knight,
@@ -61,6 +66,12 @@ object GameData {
         )
     )
 
+    /**
+     * 게임 제목으로 일치하는 Game 객체를 검색한다.
+     *
+     * @param title 검색할 게임 제목
+     * @return 일치하는 게임, 없으면 null
+     */
     fun findByTitle(title: String?): Game? {
         return gameList.find { it.title == title }
     }
