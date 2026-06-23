@@ -19,7 +19,7 @@
         <ImageView
             android:id="@+id/ivGameThumbnail"
             android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_height="96dp"
             android:contentDescription="@string/game_list_title"
             android:scaleType="centerCrop"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -43,18 +43,33 @@
             tools:text="Hollow Knight" />
 
         <TextView
+            android:id="@+id/tvGameDeveloper"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/steam_text_secondary"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivGameThumbnail"
+            app:layout_constraintTop_toBottomOf="@id/tvGameTitle"
+            tools:text="Team Cherry" />
+
+        <TextView
             android:id="@+id/tvGameGenre"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/steam_text_secondary"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/ivGameThumbnail"
-            app:layout_constraintTop_toBottomOf="@id/tvGameTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvGameDeveloper"
             tools:text="Metroidvania" />
 
         <TextView

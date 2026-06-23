@@ -1,6 +1,11 @@
 package com.example.gamevault.activities
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.gamevault.R
 import com.example.gamevault.databinding.ActivityMainBinding
@@ -28,7 +33,52 @@ class MainActivity : AppCompatActivity() {
 
         setupToolbar()
         setupDrawer()
+        setupClickListeners()
         loadLastViewedGame()
+    }
+
+    /**
+     * Toolbar Option Menu를 생성한다.
+     */
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.main_menu, menu)
+        return true
+    }
+
+    /**
+     * Toolbar Option Menu 항목 클릭 이벤트를 처리한다.
+     */
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+
+            R.id.menu_app_info -> {
+
+                val dialog = AlertDialog.Builder(this)
+                    .setTitle(R.string.menu_app_info)
+                    .setMessage(R.string.app_info_message)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .create()
+
+                dialog.show()
+
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setTextColor(getColor(R.color.steam_secondary))
+
+                true
+            }
+
+            R.id.menu_version_info -> {
+                Toast.makeText(
+                    this,
+                    R.string.version_toast,
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                true
+            }
+
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 
     /**
@@ -68,5 +118,17 @@ class MainActivity : AppCompatActivity() {
     private fun loadLastViewedGame() {
         val lastGameTitle = preferenceManager.getLastGameTitle()
         binding.tvLastViewedGame.text = lastGameTitle ?: getString(R.string.no_recently_viewed_game)
+    }
+
+    /**
+     * 메인 화면 클릭 이벤트를 초기화한다.
+     * 게임 둘러보기 문구를 클릭하면 게임 목록 화면으로 이동한다.
+     */
+    private fun setupClickListeners() {
+        binding.tvWelcomeSubtitle.setOnClickListener {
+            startActivity(
+                Intent(this, GameListActivity::class.java)
+            )
+        }
     }
 }

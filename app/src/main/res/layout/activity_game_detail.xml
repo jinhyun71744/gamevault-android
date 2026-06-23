@@ -37,9 +37,10 @@
             <ImageView
                 android:id="@+id/ivGameImage"
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
                 android:contentDescription="@string/game_list_title"
-                android:scaleType="centerCrop"
+                android:scaleType="fitCenter"
                 tools:src="@drawable/hollow_knight" />
 
             <TextView

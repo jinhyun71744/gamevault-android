@@ -31,6 +31,7 @@ class GameAdapter(
         fun bind(game: Game) {
             binding.ivGameThumbnail.setImageResource(game.imageResId)
             binding.tvGameTitle.text = game.title
+            binding.tvGameDeveloper.text = game.developer
             binding.tvGameGenre.text = game.genre
             binding.tvGamePrice.text = game.price
 

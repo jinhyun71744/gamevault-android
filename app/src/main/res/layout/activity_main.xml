@@ -24,6 +24,10 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:navigationIcon="@drawable/ic_menu"
+
+            app:logo="@drawable/ic_games"
+            app:logoDescription="@string/app_name"
+
             app:title="@string/app_name"
             app:titleTextColor="@color/steam_text_primary" />
 
