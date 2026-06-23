@@ -1,7 +1,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.GameVault" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <style name="Base.Theme.GameVault" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/steam_primary</item>
+        <item name="colorPrimaryDark">@color/steam_primary_dark</item>
+        <item name="colorSecondary">@color/steam_secondary</item>
+        <item name="colorOnPrimary">@color/steam_text_primary</item>
+        <item name="colorOnSecondary">@color/steam_primary_dark</item>
+        <item name="android:colorBackground">@color/steam_primary_dark</item>
+        <item name="colorSurface">@color/steam_primary</item>
+        <item name="colorOnSurface">@color/steam_text_primary</item>
+        <item name="android:statusBarColor">@color/steam_primary_dark</item>
+        <item name="android:navigationBarColor">@color/steam_primary_dark</item>
     </style>
 </resources>
